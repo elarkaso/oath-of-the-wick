@@ -16,10 +16,14 @@ int main()
 
     bool useIvory = false;
     float playerX = 120.0f;
-    float playerY = 435.0f;
+
+    constexpr float standingY = 483.0f - 48.0f;
+    float playerY = standingY;
+    float verticalSpeed = 0.0f;
 
     while (!WindowShouldClose()) {
-        const float step = 200.0f * GetFrameTime();
+        const float frameTime = GetFrameTime();
+        const float step = 200.0f * frameTime;
 
         // Movement logic
         if (IsKeyDown(KEY_A)) {
@@ -28,8 +32,6 @@ int main()
         if (IsKeyDown(KEY_D)) {
             playerX += step;
         }
-
-        // Jumping logic
         if (IsKeyDown(KEY_W)) {
             playerY -= step;
         }
@@ -38,18 +40,41 @@ int main()
             playerY += step;
         }
 
+        // Jumping logic
+        if (IsKeyPressed(KEY_SPACE) && playerY >= standingY) {
+            verticalSpeed = -500.0f;
+        }
+
+        verticalSpeed += 1000.0f * frameTime;
+        playerY += verticalSpeed * frameTime;
+
+        if (playerY >= standingY) {
+            playerY = standingY;
+            verticalSpeed = 0.0f;
+        }
 
         // Read input and update the state once per frame.
         const Vector2 mousePosition = GetMousePosition();
+        const Vector2 aimOrigin = {playerX + 12.0f, playerY + 24.0f};
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
             useIvory = !useIvory;
         }
 
-        // Draw the current frame.
+        // Start of frame
         BeginDrawing();
         ClearBackground(deepNavy);
+
+        // Draw player
         DrawRectangleV({playerX, playerY}, {24.0f, 48.0f}, LIGHTGRAY);
-        DrawCircleV(mousePosition, 30.0f, useIvory ? warmIvory : lanternAmber);
+
+        // Draw ground
+        DrawLine(0, 483, screenWidth, 483, GRAY);
+
+        // Draw aim
+        DrawCircleV(mousePosition, 10.0f, useIvory ? warmIvory : lanternAmber);
+        DrawLineV(aimOrigin, mousePosition, lanternAmber);
+
+        //End of frame
         EndDrawing();
     }
 
