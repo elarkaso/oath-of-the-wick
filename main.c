@@ -20,7 +20,7 @@ int main(void)
     const float gravity = 1000.0f;
     const float movementSpeed = 200.0f;
     const float cosshairRadius = 10.0f;
-    const int targhetFPS = 60;
+    const int targetFPS = 60;
 
     const float standingY = groundY - playerHeight;
 
