@@ -1,12 +1,14 @@
+#include <stdbool.h>
+
 #include "raylib.h"
 
-int main()
+int main(void)
 {
-    constexpr int screenWidth = 960;
-    constexpr int screenHeight = 540;
-    constexpr Color deepNavy{0x13, 0x1F, 0x2E, 0xFF};
-    constexpr Color lanternAmber{0xF2, 0xB8, 0x4B, 0xFF};
-    constexpr Color warmIvory{0xFF, 0xE8, 0xB0, 0xFF};
+    const int screenWidth = 960;
+    const int screenHeight = 540;
+    const Color deepNavy = {0x13, 0x1F, 0x2E, 0xFF};
+    const Color lanternAmber = {0xF2, 0xB8, 0x4B, 0xFF};
+    const Color warmIvory = {0xFF, 0xE8, 0xB0, 0xFF};
 
     InitWindow(screenWidth, screenHeight, "Oath of the Wick");
     if (!IsWindowReady()) {
@@ -17,7 +19,7 @@ int main()
     bool useIvory = false;
     float playerX = 120.0f;
 
-    constexpr float standingY = 483.0f - 48.0f;
+    const float standingY = 483.0f - 48.0f;
     float playerY = standingY;
     float verticalSpeed = 0.0f;
 
@@ -65,7 +67,7 @@ int main()
         ClearBackground(deepNavy);
 
         // Draw player
-        DrawRectangleV({playerX, playerY}, {24.0f, 48.0f}, LIGHTGRAY);
+        DrawRectangleV((Vector2){playerX, playerY}, (Vector2){24.0f, 48.0f}, LIGHTGRAY);
 
         // Draw ground
         DrawLine(0, 483, screenWidth, 483, GRAY);

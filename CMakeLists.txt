@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(OathOfTheWick LANGUAGES C CXX)
+project(OathOfTheWick LANGUAGES C)
 
 include(FetchContent)
 
@@ -11,7 +11,10 @@ FetchContent_Declare(raylib
 )
 FetchContent_MakeAvailable(raylib)
 
-add_executable(oath_of_the_wick main.cpp)
-target_compile_features(oath_of_the_wick PRIVATE cxx_std_20)
-set_target_properties(oath_of_the_wick PROPERTIES CXX_EXTENSIONS OFF)
+add_executable(oath_of_the_wick main.c)
+set_target_properties(oath_of_the_wick PROPERTIES
+    C_STANDARD 99
+    C_STANDARD_REQUIRED ON
+    C_EXTENSIONS OFF
+)
 target_link_libraries(oath_of_the_wick PRIVATE raylib)
